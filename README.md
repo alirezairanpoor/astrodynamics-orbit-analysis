@@ -33,6 +33,7 @@ The repository currently includes implementations related to:
 - Numerical orbit propagation
 - Satellite tracking and measurement modeling
 - Light-time solutions and media corrections
+- State transition matrices and variational equations
 
 ## Repository Structure
 
@@ -44,7 +45,8 @@ astrodynamics-orbit-analysis/
 │   ├── chapter_03/
 │   ├── chapter_04/
 │   ├── chapter_05/
-│   └── chapter_06/
+│   ├── chapter_06/
+│   └── chapter_07/
 │
 ├── src/
 │   └── satellite_orbits/
@@ -79,8 +81,8 @@ Reusable functions and models developed throughout the project.
 - **`astrodynamics/keplerian/`** — Kepler's equation, conversions between state vectors and orbital elements, mean anomaly propagation.
 - **`astrodynamics/orbit_design/`** — sun-synchronous conditions, draconic period relations, orbital maneuvers.
 - **`astrodynamics/orbit_determination/`** — preliminary orbit determination from two position vectors.
-- **`astrodynamics/perturbations/`** — Earth gravity field, third-body attraction, atmospheric drag, solar radiation pressure, secular J2 rates.
-- **`astrodynamics/propagation/`** — analytical Keplerian propagation and numerical integrators, together with the equation of motion they advance.
+- **`astrodynamics/perturbations/`** — Earth gravity field and its gradient, third-body attraction, atmospheric drag, solar radiation pressure, secular J2 rates.
+- **`astrodynamics/propagation/`** — analytical Keplerian propagation, numerical integrators, the equation of motion they advance, and the variational equations of the state transition matrix.
 - **`coordinates/`** — inertial, Earth-fixed, geodetic and topocentric frames.
 - **`ephemerides/`** — Sun and Moon positions, Chebyshev evaluation, interpolation of tabulated ephemerides.
 - **`observations/`** — ground-station states, light-time solutions, range and range rate models, ionospheric and tropospheric corrections.
@@ -109,7 +111,7 @@ This installs the local `satellite_orbits` package in editable mode so that the 
 
 Work in progress.
 
-Chapters 2 to 6 of Montenbruck & Gill are implemented. The repository will continue to evolve alongside the study of Montenbruck & Gill and Curtis, with additional implementations and integrated flight-dynamics and interplanetary trajectory applications added progressively.
+Chapters 2 to 7 of Montenbruck & Gill are implemented. The repository will continue to evolve alongside the study of Montenbruck & Gill and Curtis, with additional implementations and integrated flight-dynamics and interplanetary trajectory applications added progressively.
 
 ## License
 
