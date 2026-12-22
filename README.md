@@ -1,13 +1,13 @@
 # Astrodynamics: Orbit Propagation, Determination & Trajectory Analysis
 
-This repository documents an ongoing study and implementation project in astrodynamics based on two primary references:
+This repository documents a study and implementation project in astrodynamics based on two primary references:
 
 - Oliver Montenbruck & Eberhard Gill — *Satellite Orbits: Models, Methods and Applications*
 - Howard D. Curtis — *Orbital Mechanics for Engineering Students*
 
 The project combines theoretical study with Python-based computational exercises and reusable implementations in orbital mechanics, flight dynamics, orbit propagation, and orbit determination.
 
-The current computational work is primarily based on Montenbruck & Gill. Methods and applications from Curtis will be progressively integrated as the study expands toward broader trajectory and interplanetary analysis.
+The computational work is based on Montenbruck & Gill. Methods from Curtis may be added later for broader trajectory and interplanetary analysis.
 
 ## Project Objective
 
@@ -74,7 +74,25 @@ astrodynamics-orbit-analysis/
 
 Chapter-based computational exercises and numerical studies.
 
-Each exercise contains its own implementation and documentation while reusing functionality from the common source package where appropriate. Results are verified against the values published in the textbook, and any discrepancy is investigated and documented in the exercise README rather than tuned away.
+Each exercise contains a `solution.py` and a `README.md`. The scripts reuse functionality from the common source package and print their results next to the values published in the textbook. Any discrepancy is investigated and documented in the exercise README rather than tuned away.
+
+| Chapter | Exercises |
+|---|---|
+| 2 Introductory Astrodynamics | 2.1 Hohmann orbit raising · 2.2 Kepler's equation · 2.3 Osculating elements · 2.4 Topocentric satellite motion · 2.5 Sun-synchronous repeat orbit · 2.6 Initial orbit determination |
+| 3 Force Model | 3.1 Gravity field · 3.2 Moon ephemerides · 3.3 Accelerations · 3.4 Orbit perturbations |
+| 4 Numerical Integration | 4.1 Fourth-order Runge–Kutta · 4.2 Fourth-order Gauss–Jackson · 4.3 Stepsize control for eccentric orbits |
+| 5 Time and Reference Systems | 5.1 ICRS to ITRS · 5.2 Velocity in the Earth-fixed frame · 5.3 Geodetic coordinates |
+| 6 Satellite Tracking and Observation Models | 6.1 Light-time iteration · 6.2 Range rate modeling · 6.3 GPS user clock error · 6.4 Tropospheric refraction |
+| 7 Linearization | 7.1 State transition matrix |
+| 8 Orbit Determination and Parameter Estimation | 8.1 Givens rotations · 8.2 Least-squares orbit determination · 8.3 Extended Kalman filter |
+
+Chapters 1 and 9 of the textbook contain no exercises.
+
+Run an exercise from the repository root, for example:
+
+```bash
+python exercises/chapter_08/ex_08_02_least_squares_orbit_determination/solution.py
+```
 
 ### `src/satellite_orbits/`
 
@@ -100,7 +118,7 @@ From the repository root:
 pip install -e .
 ```
 
-This installs the local `satellite_orbits` package in editable mode so that the exercise scripts can use the reusable modules under `src/`.
+This installs the local `satellite_orbits` package in editable mode, together with its dependencies (NumPy, PyERFA and Matplotlib), so that the exercise scripts can use the reusable modules under `src/`.
 
 ## Conventions
 
@@ -111,9 +129,9 @@ This installs the local `satellite_orbits` package in editable mode so that the 
 
 ## Status
 
-Work in progress.
+All exercises of Montenbruck & Gill are implemented: Chapters 2 to 8, 24 exercises in total.
 
-Chapters 2 to 8 of Montenbruck & Gill are implemented. The repository will continue to evolve alongside the study of Montenbruck & Gill and Curtis, with additional implementations and integrated flight-dynamics and interplanetary trajectory applications added progressively.
+The package in `src/satellite_orbits/` covers the full chain from force model and numerical propagation through measurement models and linearization to batch and sequential orbit determination. Further work, such as the applications of Chapter 9 or methods from Curtis, can build on it directly.
 
 ## License
 
